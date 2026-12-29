@@ -1,14 +1,14 @@
 import * as T from 'three'
-// Fixed storage for quad instances. Upload only the active prefix.
+// Fixed storage for instanced patches. Upload only the active prefix.
 export class Batch {
   geo = new T.InstancedBufferGeometry()
   data: Float32Array
   buffer: T.InstancedInterleavedBuffer
   count = 0
   max: number
-  constructor(max: number, attributes: string[], segments = 1) {
+  constructor(max: number, attributes: string[], segments = 1, rows = 1) {
     this.max = max
-    const quad = new T.PlaneGeometry(2, 2, segments, 1)
+    const quad = new T.PlaneGeometry(2, 2, segments, rows)
     this.geo.index = quad.index
     this.geo.attributes.position = quad.attributes.position
     this.geo.attributes.uv = quad.attributes.uv

@@ -17,8 +17,8 @@ export function rand(n: number) {
 export const ease = (u: number) => 1 - (1 - Math.min(1, u)) ** 3
 const density = [0.28, 0.52, 0.82, 1.12]
 
-// One continuous strip + one bounded instanced draw. No texture atlas or
-// per-particle allocations. Recent anchors take priority on very long strokes.
+// Continuous strip and bounded sprite batch. Subclasses can extend draw()
+// with 3D geometry. Recent anchors take priority on very long strokes.
 export abstract class MotifTrail implements Effect {
   readonly customParticles = true
   abstract readonly releaseDuration: number
@@ -26,7 +26,7 @@ export abstract class MotifTrail implements Effect {
   protected mesh
   private ribbon: Ribbon
   protected constructor(
-    private p: Pipeline,
+    protected p: Pipeline,
     shader: string,
     private spacing: number,
     strip: string = weave,
@@ -61,7 +61,7 @@ export abstract class MotifTrail implements Effect {
     d[k + 7] = kind
     this.p.region.add(x, y, Math.sqrt(w * w + h * h) + 2)
   }
-  private draw() {
+  protected draw() {
     if (!this.batch.count) return
     this.batch.upload()
     this.p.draw(this.mesh)

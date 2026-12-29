@@ -10,7 +10,9 @@ regions = {
 }
 for i,name in enumerate(names):
     a = Image.open(folder/f'fx{i}.png').convert('RGB')
-    if i in (10,11):
+    if i == 10:
+        a = Image.open('docs/effects/blossom.webp').convert('RGB').crop((968,39,1448,295))
+    elif i == 11:
         a = Image.open(folder/f'click-{i}-1.png').convert('RGB')
         a = a.crop((0,82,480,338))
     else:

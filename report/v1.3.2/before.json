@@ -1,0 +1,12 @@
+{
+  "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3070 Ti Laptop GPU (0x000024A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "size": [
+    1920,
+    1080
+  ],
+  "samples": 721,
+  "fps": 120.01065281657507,
+  "meanMs": 8.332593620071423,
+  "low": 103.62694262114245,
+  "calls": 6
+}

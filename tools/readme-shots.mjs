@@ -16,7 +16,7 @@ const shots = {
   orrery: [0.65, 0.04, 0.32, 396],
   morpho: [0.79, 0.08, 0.3, 408],
   waterblade: [0.42, 0, 0.19, 528],
-  blossom: [0.89, 0.17, 0.56, 480],
+  blossom: [0.89, 0.17, 0.79, 480],
   fireworks: [0.66, 0.17, 0.46, 504],
   redstorm: [0.52, 0, 0.14, 660],
 }
@@ -32,6 +32,7 @@ try {
   })
   assert.equal(await page.evaluate(() => window.engine.fx.length), effects.length)
   for (const [i, id] of effects.entries()) {
+    if (process.argv[2] && process.argv[2] !== id) continue
     const data = await page.evaluate(
       ({ id, settings, timing: [duration, hold, delay, crop] }) => {
         const e = window.engine
@@ -66,7 +67,7 @@ try {
         e.release(480, 300)
         e.frame(e.mark.z + delay)
         const h = (crop * 5) / 6
-        const center = { redstorm: 267, fireworks: 328, blossom: 282 }[id] ?? 300
+        const center = { redstorm: 267, fireworks: 328, blossom: 285 }[id] ?? 300
         ctx.drawImage(e.canvas, 480 - crop / 2, center - h / 2, crop, h, 968, 0, 480, 400)
         ctx.putImageData(trail, 0, 0)
         if (!hasLight(ctx.getImageData(968, 0, 480, 400))) throw Error(`Missing release: ${id}`)

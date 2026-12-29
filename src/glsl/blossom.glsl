@@ -1,56 +1,67 @@
-varying vec3 motif;
-// Fluted, translucent crystal fan. Points are seeded in petal space rather
-// than screen space: they move out with the veins when each layer opens.
+varying vec3 normalView;
+varying vec4 materialInfo;
+
 void main(){
-  vec2 p=vUv; float light=motif.x,seed=motif.y,layer=motif.z;
-  vec3 ice=vec3(.24,.87,1.48), ink=mix(vec3(.018,.034,.21),tint,.35);
-  if(layer< -1.5){
-    float filament=exp(-abs(p.y)*4.)*(1.-smoothstep(.82,1.,abs(p.x)));
-    gl_FragColor=vec4(ice*filament*light,.0); return;
+  float s=vUv.x,t=vUv.y,tier=materialInfo.x,seed=materialInfo.y;
+  float alpha=materialInfo.z;
+  float small=1.-smoothstep(55.,110.,materialInfo.w);
+  vec3 ice=vec3(.31,1.24,1.93);
+  vec3 n=normalize(normalView);
+  float underside=1.-step(0.,n.z);
+  n*=1.-2.*underside;
+  float fresnel=sq(1.-n.z);
+  vec3 key=vec3(-.53,.72,.448);
+  float diffuse=sat(dot(n,key));
+  float spec=pow(sat(dot(n,normalize(key+vec3(0.,0.,1.)))),24.);
+  vec3 color;
+  if(tier>3.5){
+    float head=length(vec2(s,(t-.875)*8.));
+    float bead=1.-smoothstep(.6,1.,head);
+    float wire=(1.-smoothstep(.36,1.,abs(s)))*(1.-smoothstep(.68,.83,t));
+    alpha*=max(bead,wire);
+    color=mix(ice*1.26,vec3(4.,1.58,.32)+vec3(2.1)*exp(-head*head*5.),bead);
+  }else if(tier>2.5){
+    vec2 grains=vec2(s*10.,t*7.);
+    float pearl=exp(-dot(fract(grains)-.5,fract(grains)-.5)*18.);
+    color=mix(vec3(.16,1.32,1.42),vec3(.014,.11,.42),t*t)*(1.+pearl*1.7);
+    color+=ice*(.54*diffuse+spec);
+  }else if(tier<-.5){
+    float mid=exp(-abs(s)*15.);
+    float rim=smoothstep(.77,1.,abs(s));
+    color=mix(vec3(.008,.058,.108),vec3(.03,.72,.74),t*t);
+    color*=.35+diffuse+.39*step(0.,s);
+    color+=ice*(.22*mid+.31*rim+.38*spec)*t;
+  }else{
+    float vein=s*(.57+.43*t)+.072*sin(3.8*t+seed*12.);
+    float flutes=noise(vec2(vein*8.+seed*53.,t*1.97));
+    float fibre=noise(vec2(vein*38.+flutes,t*3.));
+    float sheen=sq(.5+.5*sin(vein*19.+flutes*3.+1.6*t));
+    float margin=min(1.-abs(s),1.-t);
+    float aa=clamp(fwidth(margin),.002,.08);
+    float rim=exp(-margin/(.01+.48*aa));
+    float contact=smoothstep(.02,.55,t);
+    vec3 root=mix(vec3(.006,.02,.082),tint*.085,.38);
+    vec3 silk=mix(tint,vec3(.024,.208,.96),.18);
+    vec3 tip=mix(vec3(.28,.84,1.56),tint,.29);
+    color=mix(root,silk,smoothstep(.16,.79,t));
+    color=mix(color,tip,.85*smoothstep(.74,1.,t));
+    float shade=.43+.134*tier+.23*seed+.27*contact;
+    shade*=.14+.76*diffuse+.235*sheen+.23*flutes+.13*fibre;
+    shade*=.4+.6*smoothstep(.38-.12*tier,.83-.08*tier,t);
+    color*=shade*(1.-.56*underside);
+    color+=ice*(spec*(.19+.4*flutes)+.092*fresnel+.075*sheen*fibre)*contact;
+    color+=mix(ice,tint,.22)*(.32+.91*sheen)*exp(-sq((t-.24)*5.1))*(.18+.44*tier);
+    color*=.38+.62*smoothstep(.0,.13,margin);
+    color+=ice*rim*(.52+1.83*flutes)*(.22+.78*t);
+    // Pinpricks fixed to the moving flutes. Thin them out on trail blooms.
+    vec2 grid=vec2(vein*18.+seed*42.,t*20.)*(1.-.59*small);
+    float star=hash(floor(grid));
+    vec2 spot=fract(grid)-vec2(.35+.30*hash(floor(grid)+3.),.21+.57*hash(floor(grid)+7.));
+    float dust=exp(-dot(spot,spot)*34.)*smoothstep(.63,.97,star)*smoothstep(.36,.91,t);
+    vec3 glint=mix(vec3(.93,1.47,2.52),vec3(3.4,1.5,.34),step(.914,star));
+    color+=glint*dust*(1.47+.67*sin(243.*star+clock*4.1));
+    alpha*=smoothstep(0.,aa*.63,margin);
   }
-  if(layer<-.5){
-    float d=length(p);vec2 v=abs(p);
-    float sun=(exp(-d*4.)+exp(-min(v.x,v.y)*23.)*(1.-d))*max(0.,1.-d);
-    gl_FragColor=vec4(mix(ice*2.,vec3(3.2,1.42,.32),step(.22,seed))*sun*light,0.);return;
-  }
-  if(layer>3.5){
-    float r=length(p),a=atan(p.y,p.x);
-    float t=mod(a,.349066)-.174533;
-    float l=.568+.14*sin(7.*(a-t)+seed)+.141*cos(4.*(a-t));
-    float pin=length(vec2(r-l,t*r));
-    float wire=exp(-abs(t)*28.)*(1.-smoothstep(l,l+.012,r));
-    vec3 core=ice*(1.36*wire+exp(-sq(r/.33))*1.41)+vec3(3.2,1.88,.95)*exp(-sq(pin/.066));
-    core+=vec3(.87,1.,1.4)*smoothstep(.53,.79,noise(p*17.))*(1.-smoothstep(.24,.52,r))*2.;
-    gl_FragColor=vec4(core*light,exp(-r*3.)*light);return;
-  }
-  float x=.5+.54*p.x,y=p.y+.07*x*sin(x*5.7+seed*7.8);
-  float flute=y/(.23+.82*x)+.084*sin(x*4.8+seed*11.);
-  float grain=noise(vec2(flute*11.+seed*32.,x*2.2));
-  float vein=noise(vec2(flute*33.+grain*.76,x*4.3));
-  float z=x+.039*sin(y*7.+seed*10.)+.022*(grain-.5)+.068*abs(y);
-  float arc=sqrt(max(.0001,4.*z*(1.-z)))*(.46+.8*x);
-  float d=max(max(-x,z-1.),abs(y)-arc*.95);
-  float aa=clamp(fwidth(d)*.67,.009,.085);
-  float mask=1.-smoothstep(-aa,aa,d);
-  float rim=exp(-abs(d)/(.011+aa*.42));
-  float fold=.5+.5*sin(flute*10.2+seed*4.+grain*.65+1.53*x);
-  float fiber=sq(vein)*(.16+.67*fold);
-  float caustic=pow(sat(fold+.23*grain-.1),7.)*(.45+.55*grain);
-  vec3 petal=ink*(.29+.77*grain)+tint*(.18*layer+.47*fiber+.61*caustic);
-  petal+=ice*(.06+fiber*.38+caustic*.45)*(1.-x);
-  float sheen=.27+.55*fold+.32*grain;
-  petal*=(.22+.84*sin(3.14159*sat(x))+.19*seed)*sheen;
-  petal+=ice*caustic*pow(sat(1.-x),2.)*.58;
-  petal*=.43+.57*smoothstep(.0,.14,abs(d));
-  petal+=ice*rim*(.35+1.74*grain)*(.28+.72*x);
-  vec2 cellP=vec2(flute*19.+seed*71.,x*23.+seed*4.);
-  vec2 key=floor(cellP);
-  float star=hash(key);
-  float flicker=.57+.43*sin(star*243.+clock*4.1);
-  vec2 loc=fract(cellP)-vec2(.5,.23+.53*hash(key+8.));
-  float dust=exp(-dot(loc,loc)*24.)*smoothstep(.47,.90,star)*smoothstep(.24,.91,x);
-  vec3 glint=mix(vec3(.91,1.28,2.35),vec3(2.6,.75,.13),step(.86,star)*smoothstep(.47,.91,x));
-  petal+=dust*glint*(.48+1.88*flicker);
-  float alpha=mask*light;
-  gl_FragColor=vec4(petal*alpha,min(1.,alpha*.96));
+  if(alpha<.01) discard;
+  gl_FragColor=vec4(color*alpha,alpha);
 }

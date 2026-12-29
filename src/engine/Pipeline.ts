@@ -16,6 +16,7 @@ export interface Frame {
 export interface Effect {
   render(f: Frame): void
   readonly customParticles?: boolean
+  readonly needsDepth?: boolean
   readonly releaseDuration?: number
   burst?(f: Frame, x: number, y: number, progress: number): void
   reset(): void
@@ -125,9 +126,15 @@ export class Pipeline {
     this.r.setRenderTarget(out)
     this.r.render(m, this.camera)
   }
-  clear(out: Target | null) {
+  clear(out: Target | null, depth = false) {
+    // Allocate depth only on first 3D use. Keep it across effect switches;
+    // the next resize can release it without an extra framebuffer rebuild.
+    if (depth && out && !out.depthBuffer) {
+      out.dispose()
+      out.depthBuffer = true
+    }
     this.r.setRenderTarget(out)
-    this.r.clear(true, false, false)
+    this.r.clear(true, depth, false)
   }
   async warm() {
     // Compile against the real vertex layouts and half-float target. ANGLE

@@ -146,6 +146,8 @@ export class RenderEngine {
       height = Math.round(h * ratio)
     if (this.resized || canvas.width !== width || canvas.height !== height) {
       p.r.setSize(width, height, false)
+      if (p.hdrTarget.width !== width || p.hdrTarget.height !== height)
+        p.hdrTarget.depthBuffer = !!effect.needsDepth
       p.hdrTarget.setSize(width, height)
       this.resized = false
     }
@@ -161,7 +163,7 @@ export class RenderEngine {
     }
     p.update(f)
     if (!empty) {
-      p.clear(p.hdrTarget)
+      p.clear(p.hdrTarget, effect.needsDepth)
       this.frames++
       const resumed = this.idle
       this.idle = false

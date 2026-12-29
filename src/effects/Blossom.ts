@@ -1,88 +1,117 @@
 import { OneMinusSrcAlphaFactor } from 'three'
+import { Batch } from '../engine/Batch'
 import { MotifTrail, ease, rand, tau } from './MotifTrail'
 import type { Frame, Pipeline } from '../engine/Pipeline'
 import type { Sample } from '../engine/InputManager'
-import blossom from '../glsl/blossom.glsl?raw'
+import sprites from '../glsl/floret.glsl?raw'
+import surface from '../glsl/blossom.glsl?raw'
+import shape from '../glsl/blossom.vert?raw'
 import thread from '../glsl/thread.glsl?raw'
 
+// One curved patch per sepal, petal, receptacle or stamen. Only the single
+// bloom at the click point needs enough subdivisions for close inspection.
+const attributes = ['plant', 'part', 'pose']
+const trailParts = [7, 10, 8, 6, 1, 9]
+const heroParts = [7, 12, 10, 8, 1, 18]
+const trailSize = trailParts.reduce((sum, n) => sum + n)
+const heroSize = heroParts.reduce((sum, n) => sum + n)
 export class Blossom extends MotifTrail {
   readonly releaseDuration = 1.67
+  readonly needsDepth = true
+  private trail = new Batch(1536, attributes, 10, 8)
+  private hero = new Batch(64, attributes, 26, 22)
+  private flowers
+  private closeUp
   constructor(p: Pipeline) {
-    super(p, blossom, 171, thread, {}, 2048)
-    // Front petals shadow the ones behind them instead of adding up to white.
+    super(p, sprites, 171, thread, { seconds: 1.65 }, 2048)
     this.mesh.material.blendDst = OneMinusSrcAlphaFactor
+    const mat = p.material(surface, shape, true)
+    mat.blendDst = OneMinusSrcAlphaFactor
+    mat.depthTest = mat.depthWrite = true
+    this.flowers = p.mesh(mat, this.trail.geo)
+    this.closeUp = p.mesh(mat, this.hero.geo)
   }
   protected anchor(f: Frame, a: Sample, u: number, r: number) {
     if (u > 0.91) return
-    const k = Math.sqrt(f.s.width),
-      z = u / 0.91
-    const w = k * (28 + 19 * a.power + 23 * r) * (1 + 0.14 * a.burst)
-    // The calyx is born exactly on the stroke. Its luminous filament grows
-    // out along the local normal before the staggered tiers start to open.
-    const rise = ease(4 * z) * w * (0.21 + 0.52 * r),
-      side = a.dx < 0 ? -1 : 1
-    const dx = rise * a.dy * side * 0.82,
-      dy = -rise * (0.51 + 0.49 * Math.abs(a.dx))
-    const distance = Math.hypot(dx, dy)
-    this.put(
-      a.x + dx * 0.5,
-      a.y + dy * 0.5,
-      distance * 0.52,
-      2.6 * k,
-      Math.atan2(dy, dx),
-      0.87 * (1 - z * z),
-      r,
-      -2,
-    )
-    this.flower(a.x + dx, a.y + dy, w, r * 2.7, z, r, 0.96, f.q)
+    const w = Math.sqrt(f.s.width) * (31 + 19 * a.power + 23 * r) * (1 + 0.14 * a.burst)
+    const z = u / 0.91,
+      rise = ease(4.9 * z) * w
+    const dx = rise * (a.dy * (a.dx < 0 ? -0.45 : 0.45) + 0.24 * (r - 0.5))
+    const dy = -rise * (0.78 + 0.31 * r)
+    this.flower(f, a.x + dx, a.y + dy, w, z, r, a.x, a.y, false)
   }
   private flower(
+    f: Frame,
     x: number,
     y: number,
     w: number,
-    angle: number,
     u: number,
     seed: number,
-    light: number,
-    q: number,
+    rootX: number,
+    rootY: number,
+    large: boolean,
   ) {
-    const fade = light * (1 - u ** 3),
-      open = ease(u * 3.2)
-    const lean = 0.23 * Math.sin(angle * 3 + u * 2.4)
-    // Back to front, with different elevation, spin and fold for each whorl.
-    for (let tier = 0; tier < 3; tier++) {
-      const count = (q === 0 ? 8 : 10) - tier * 2
-      const radius = w * (1 - tier * 0.24)
+    const batch = large ? this.hero : this.trail
+    // Admit whole flowers, prioritising recent anchors on very long strokes.
+    if (batch.count + (large ? heroSize : trailSize) > batch.max) return
+    const fade = 1 - u ** 4
+    const distance = Math.hypot(x - rootX, y - rootY)
+    this.put(
+      (x + rootX) * 0.5,
+      (y + rootY) * 0.5,
+      distance * 0.5,
+      w * 0.31,
+      Math.atan2(y - rootY, x - rootX),
+      fade * ease(12 * u),
+      seed,
+      -2,
+    )
+    const open = ease(u * 2.15)
+    const lean = 0.19 * Math.sin(seed * 11 + u * 2.4) + 0.06 * Math.sin(u * 8)
+    const pitch = 0.33 + 0.38 * open + 0.095 * Math.sin(7 * seed + 2.6 * u)
+    const angle = seed * 5.9 + 0.24 * open + 0.12 * u
+    const data = batch.data
+    this.p.region.add(x, y, w * (1.28 + Math.max(0, u - 0.59) * 3.6) + 3)
+    // -1: calyx, 0..2: whorls, 3: domed heart, 4: pollen-tipped filaments.
+    for (let tier = -1; tier <= 4; tier++) {
+      const count = (large ? heroParts : trailParts)[tier + 1]
       for (let j = 0; j < count; j++) {
+        if (tier === 4 && f.q === 0 && j % 2) continue
         const id = rand(23 + j * 29 + tier * 187 + Math.floor(seed * 99))
-        const t = (u - 0.039 * tier - 0.053 * id) / (1 - 0.039 * tier - 0.053 * id)
+        const delay = tier < 0 ? 0 : 0.019 + 0.029 * tier + 0.034 * id
+        const t = (u - delay) / (1 - delay)
         if (t <= 0) continue
-        const growth = ease(t * (2.94 + 0.65 * id))
-        const fall = Math.max(0, (t - 0.61 - 0.14 * id) * 3.6)
-        const theta = angle + ((j + 0.42 * tier) * tau) / count + 0.11 * id + 0.17 * growth
-        const front = Math.sin(theta),
-          spread = 0.16 + 0.84 * growth
-        const r = radius * growth * (0.91 + 0.17 * id)
-        const dx = r * Math.cos(theta) * spread
-        const dy = r * (front * (0.38 + 0.32 * growth) - 0.95 * (1 - growth) - 0.18 + 0.04 * id)
-        const vx = dx - dy * lean,
-          vy = dy + dx * lean
-        const length = Math.hypot(vx, vy)
-        const width = r * (0.19 + spread * (1.98 / count + 0.089)) * (0.88 + 0.25 * id)
-        this.put(
-          x + vx * (0.5 + fall * 0.56),
-          y + vy * (0.5 + fall * 0.56) + fall * fall * w * 0.59,
-          length * 0.56,
-          width,
-          Math.atan2(vy, vx) + fall * 0.84,
-          fade * (1 - Math.min(1, fall) ** 2),
-          id,
-          1 + tier,
-        )
+        const fall = tier >= 0 && tier < 3 ? Math.max(0, (t - 0.59 - 0.15 * id) * 3.6) : 0
+        const opacity = fade * ease(13 * t) * (1 - Math.min(1, fall) ** 2)
+        if (opacity < 0.005) continue
+        const k = batch.count++ * batch.buffer.stride
+        data[k] = x
+        data[k + 1] = y
+        data[k + 2] = w
+        data[k + 3] = large ? 0.5 : -0.42 + 0.08 * seed
+        data[k + 4] = angle + ((j + 0.43 * tier) * tau) / count + 0.13 * (id - 0.5)
+        data[k + 5] = tier
+        data[k + 6] = id
+        data[k + 7] = opacity
+        data[k + 8] = lean
+        data[k + 9] = pitch
+        data[k + 10] = Math.min(1, t * (2.85 + 0.44 * id))
+        data[k + 11] = fall
       }
     }
-    const core = w * (0.075 + 0.21 * open)
-    this.put(x, y, core, core * 0.81, lean, fade, seed + u, 4)
+  }
+  protected override draw() {
+    super.draw()
+    const batch = this.hero.count ? this.hero : this.trail
+    if (!batch.count) return
+    batch.upload()
+    this.p.draw(batch === this.hero ? this.closeUp : this.flowers)
+    batch.count = 0
+  }
+  override dispose() {
+    this.hero.dispose()
+    this.trail.dispose()
+    super.dispose()
   }
   protected scatter(f: Frame, a: Sample, u: number, r: number) {
     const id = a.index + 31,
@@ -107,7 +136,9 @@ export class Blossom extends MotifTrail {
   }
   protected blossom(f: Frame, x: number, y: number, u: number) {
     const k = Math.sqrt(f.s.width)
-    this.flower(x, y, 191 * k, -0.52 + 0.52 * ease(u), u, 0.94, 1.19, f.q)
+    const w = Math.min(186 * k, f.w * 0.46, f.h * 0.45),
+      rise = w * ease(5 * u)
+    this.flower(f, x, y - rise * 0.105, w, u, 0.94, x + rise * 0.082, y + rise * 0.84, true)
     const count = Math.round((14 + f.q * 15) * f.s.particles)
     for (let i = 1; i <= count; i++) {
       const r = rand(i * 71),
