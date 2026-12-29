@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+  <Product Id="*" Name="Flux Trails" Language="1033" Version="$(var.AppVersion)" Manufacturer="Flux Trails" UpgradeCode="2CE8D404-FAB3-4E82-B38B-97972AE06BE6">
+    <Package InstallerVersion="500" Compressed="yes" InstallScope="perUser" InstallPrivileges="limited" Platform="x64" />
+    <MajorUpgrade DowngradeErrorMessage="A newer version of Flux Trails is installed." />
+    <MediaTemplate EmbedCab="yes" CompressionLevel="high"/>
+    <Icon Id="Flux.ico" SourceFile="src-tauri\icons\icon.ico"/>
+    <Property Id="ARPPRODUCTICON" Value="Flux.ico"/>
+    <Directory Id="TARGETDIR" Name="SourceDir">
+      <Directory Id="LocalAppDataFolder">
+        <Directory Id="INSTALLFOLDER" Name="Flux Trails">
+          <Component Id="Studio" Guid="413DC279-3560-46AB-8DAC-10AB7F23E71E" Win64="yes">
+            <File Id="Program" Name="Flux-Trails.exe" Source="release\$(var.AppVersion)\Flux-Trails.exe" />
+            <File Id="Notices" Name="NOTICES.txt" Source="NOTICES.txt" />
+            <Shortcut Id="FluxStart" Directory="ProgramMenuFolder" Name="Flux Trails" Target="[#Program]" WorkingDirectory="INSTALLFOLDER" Icon="Flux.ico" Advertise="no" />
+            <RemoveFolder Id="RemoveStudio" Directory="INSTALLFOLDER" On="uninstall" />
+            <RegistryValue Root="HKCU" Key="Software\Flux Trails" Name="Installed" Type="integer" Value="1" KeyPath="yes" />
+          </Component>
+        </Directory>
+      </Directory>
+      <Directory Id="ProgramMenuFolder"/>
+    </Directory>
+    <Feature Id="App" Title="Flux Trails" Level="1"><ComponentRef Id="Studio"/></Feature>
+  </Product>
+</Wix>

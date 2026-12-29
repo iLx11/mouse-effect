@@ -1,0 +1,11 @@
+{"at":1798453269337,"css":[1536,864],"dpr":1.25,"gpu":"ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)","shortcut":false,"stage":"device","webview":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0"}
+{"at":1798453269345,"stage":"overlay_start"}
+{"at":1798453269488,"monitors":1,"stage":"overlay"}
+{"at":1798453270760,"details":{"css":[2048,1152],"dpr":1.25,"fps":0,"frames":0,"gpu":"ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)","idle":true,"samples":0,"size":"1920 × 1080"},"stage":"layer-test"}
+{"at":1798453272736,"details":{"at":1798453272735,"frames":47},"stage":"layer-release"}
+{"at":1798453272794,"details":{"at":1798453272793,"frames":55},"stage":"layer-release"}
+{"at":1798453273378,"details":{"at":1798453273376,"frames":125},"stage":"layer-release"}
+{"at":1798453273452,"details":{"at":1798453273451,"frames":134},"stage":"layer-release"}
+{"at":1798453273458,"details":{"css":[2048,1152],"dpr":1.25,"fps":119,"frames":134,"gpu":"ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)","idle":false,"samples":297,"size":"1920 × 1080"},"stage":"layer-test"}
+{"at":1798453274111,"details":{"at":1798453274109,"frames":213},"stage":"layer-release"}
+{"at":1798453274177,"details":{"at":1798453274176,"frames":221},"stage":"layer-release"}

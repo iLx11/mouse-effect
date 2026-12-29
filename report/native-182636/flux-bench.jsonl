@@ -1,0 +1,54 @@
+{"at":1798453597576,"css":[1536,864],"dpr":1.25,"gpu":"ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)","shortcut":false,"stage":"device","webview":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0"}
+{"at":1798453598731,"effect":"flame","stage":"begin"}
+{"at":1798453606738,"calls":7,"effect":"flame","fps":120.01800270040506,"low":116.82242990654092,"meanMs":8.332083333333333,"memory":{"geometries":3,"textures":6},"n":960,"q":2,"rendered":962,"size":[1920,1080],"stage":"result","worst":8.700000000000728}
+{"at":1798453607893,"effect":"lightning","stage":"begin"}
+{"at":1798453615895,"calls":5,"effect":"lightning","fps":120.01800270040508,"low":117.0960187353635,"meanMs":8.332083333333333,"memory":{"geometries":4,"textures":6},"n":960,"q":2,"rendered":961,"size":[1920,1080],"stage":"result","worst":8.600000000000364}
+{"at":1798453617050,"effect":"wave","stage":"begin"}
+{"at":1798453625052,"calls":7,"effect":"wave","fps":120.01800270040508,"low":117.2332942555646,"meanMs":8.332083333333333,"memory":{"geometries":5,"textures":6},"n":960,"q":2,"rendered":961,"size":[1920,1080],"stage":"result","worst":8.600000000002183}
+{"at":1798453626205,"effect":"ripple","stage":"begin"}
+{"at":1798453634209,"calls":6,"effect":"ripple","fps":120.01650226906196,"low":117.2332942555646,"meanMs":8.332187500000002,"memory":{"geometries":6,"textures":6},"n":960,"q":2,"rendered":961,"size":[1920,1080],"stage":"result","worst":8.600000000002183}
+{"at":1798453635362,"effect":"wind","stage":"begin"}
+{"at":1798453643366,"calls":7,"effect":"wind","fps":120.01650226906196,"low":116.82242990653413,"meanMs":8.332187500000002,"memory":{"geometries":7,"textures":6},"n":960,"q":2,"rendered":961,"size":[1920,1080],"stage":"result","worst":8.69999999999709}
+{"at":1798453644519,"effect":"blade","stage":"begin"}
+{"at":1798453652523,"calls":5,"effect":"blade","fps":120.0150018752344,"low":117.2332942555646,"meanMs":8.332291666666666,"memory":{"geometries":8,"textures":6},"n":960,"q":2,"rendered":961,"size":[1920,1080],"stage":"result","worst":8.60000000000582}
+{"at":1798453652526,"stage":"switch"}
+{"at":1798453656319,"idle":true,"memory":{"geometries":8,"textures":6},"stage":"idle","switches":120}
+{"at":1798453664328,"stage":"overlay_start"}
+{"at":1798453664451,"monitors":1,"stage":"overlay"}
+{"at":1798453665724,"details":{"css":[2048,1152],"dpr":1.25,"fps":0,"frames":0,"gpu":"ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)","idle":true,"samples":0,"size":"1920 × 1080"},"stage":"layer-test"}
+{"at":1798453667566,"stage":"down_received"}
+{"at":1798453667586,"stage":"up_received"}
+{"at":1798453667586,"stage":"click_received"}
+{"at":1798453667607,"details":{"at":1798453667606,"frames":59},"stage":"layer-release"}
+{"at":1798453667878,"stage":"down_received"}
+{"at":1798453667898,"stage":"up_received"}
+{"at":1798453667898,"stage":"click_received"}
+{"at":1798453667905,"details":{"at":1798453667904,"frames":96},"stage":"layer-release"}
+{"at":1798453668204,"stage":"down_received"}
+{"at":1798453668223,"stage":"up_received"}
+{"at":1798453668224,"stage":"click_received"}
+{"at":1798453668233,"details":{"at":1798453668231,"frames":135},"stage":"layer-release"}
+{"at":1798453668422,"details":{"css":[2048,1152],"dpr":1.25,"fps":120,"frames":158,"gpu":"ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)","idle":false,"samples":366,"size":"1920 × 1080"},"stage":"layer-test"}
+{"at":1798453668520,"stage":"down_received"}
+{"at":1798453668539,"stage":"up_received"}
+{"at":1798453668540,"stage":"click_received"}
+{"at":1798453668547,"details":{"at":1798453668546,"frames":173},"stage":"layer-release"}
+{"at":1798453668844,"stage":"down_received"}
+{"at":1798453668861,"stage":"up_received"}
+{"at":1798453668862,"stage":"click_received"}
+{"at":1798453668864,"details":{"at":1798453668862,"frames":211},"stage":"layer-release"}
+{"at":1798453669162,"stage":"down_received"}
+{"at":1798453669179,"stage":"up_received"}
+{"at":1798453669179,"stage":"click_received"}
+{"at":1798453669188,"details":{"at":1798453669187,"frames":250},"stage":"layer-release"}
+{"at":1798453669481,"stage":"down_received"}
+{"at":1798453669499,"stage":"up_received"}
+{"at":1798453669500,"stage":"click_received"}
+{"at":1798453669505,"details":{"at":1798453669504,"frames":288},"stage":"layer-release"}
+{"at":1798453669803,"stage":"down_received"}
+{"at":1798453669820,"stage":"up_received"}
+{"at":1798453669821,"stage":"click_received"}
+{"at":1798453669830,"details":{"at":1798453669829,"frames":327},"stage":"layer-release"}
+{"at":1798453671624,"details":{"css":[2048,1152],"dpr":1.25,"fps":120,"frames":435,"gpu":"ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)","idle":false,"samples":804,"size":"1920 × 1080"},"stage":"layer-test"}
+{"at":1798453674129,"details":{"css":[2048,1152],"dpr":1.25,"fps":0,"frames":442,"gpu":"ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)","idle":true,"samples":0,"size":"1920 × 1080"},"stage":"layer-test"}
+{"at":1798453674495,"stage":"finished"}

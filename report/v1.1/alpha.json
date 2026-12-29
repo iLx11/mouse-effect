@@ -1,0 +1,152 @@
+[
+  {
+    "i": 0,
+    "active": {
+      "lit": 36482,
+      "left": 27056
+    },
+    "tip": 0,
+    "idle": {
+      "lit": 0,
+      "left": 0
+    },
+    "mark": {
+      "lit": 6596,
+      "left": 0
+    },
+    "late": {
+      "lit": 0,
+      "left": 0
+    },
+    "disabled": {
+      "lit": 0,
+      "left": 0
+    },
+    "error": 0
+  },
+  {
+    "i": 1,
+    "active": {
+      "lit": 12098,
+      "left": 7498
+    },
+    "tip": 0,
+    "idle": {
+      "lit": 0,
+      "left": 0
+    },
+    "mark": {
+      "lit": 5642,
+      "left": 0
+    },
+    "late": {
+      "lit": 0,
+      "left": 0
+    },
+    "disabled": {
+      "lit": 0,
+      "left": 0
+    },
+    "error": 0
+  },
+  {
+    "i": 2,
+    "active": {
+      "lit": 22590,
+      "left": 15187
+    },
+    "tip": 0,
+    "idle": {
+      "lit": 0,
+      "left": 0
+    },
+    "mark": {
+      "lit": 5642,
+      "left": 0
+    },
+    "late": {
+      "lit": 0,
+      "left": 0
+    },
+    "disabled": {
+      "lit": 0,
+      "left": 0
+    },
+    "error": 0
+  },
+  {
+    "i": 3,
+    "active": {
+      "lit": 31559,
+      "left": 27454
+    },
+    "tip": 0,
+    "idle": {
+      "lit": 0,
+      "left": 0
+    },
+    "mark": {
+      "lit": 5642,
+      "left": 0
+    },
+    "late": {
+      "lit": 0,
+      "left": 0
+    },
+    "disabled": {
+      "lit": 0,
+      "left": 0
+    },
+    "error": 0
+  },
+  {
+    "i": 4,
+    "active": {
+      "lit": 20071,
+      "left": 13075
+    },
+    "tip": 0,
+    "idle": {
+      "lit": 0,
+      "left": 0
+    },
+    "mark": {
+      "lit": 5642,
+      "left": 0
+    },
+    "late": {
+      "lit": 0,
+      "left": 0
+    },
+    "disabled": {
+      "lit": 0,
+      "left": 0
+    },
+    "error": 0
+  },
+  {
+    "i": 5,
+    "active": {
+      "lit": 16170,
+      "left": 9611
+    },
+    "tip": 0,
+    "idle": {
+      "lit": 0,
+      "left": 0
+    },
+    "mark": {
+      "lit": 5642,
+      "left": 0
+    },
+    "late": {
+      "lit": 0,
+      "left": 0
+    },
+    "disabled": {
+      "lit": 0,
+      "left": 0
+    },
+    "error": 0
+  }
+]

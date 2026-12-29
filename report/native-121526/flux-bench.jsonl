@@ -1,0 +1,8 @@
+{"adapters":["Intel(R) Iris(R) Xe Graphics","NVIDIA GeForce RTX 3070 Ti Laptop GPU"],"at":1798517727008,"css":[1536,864],"dpr":1.25,"gpu":"ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)","shortcut":true,"stage":"device","webview":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0"}
+{"at":1798517727018,"stage":"overlay_start"}
+{"at":1798517727159,"monitors":1,"stage":"overlay"}
+{"at":1798517728471,"details":{"css":[2048,1152],"dpr":1.25,"effect":0,"fps":0,"frames":0,"gpu":"ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)","idle":true,"owner":false,"samples":0,"screen":"overlay-0","size":"1920 × 1080"},"stage":"layer-test"}
+{"at":1798517731173,"details":{"css":[2048,1152],"dpr":1.25,"effect":0,"fps":0,"frames":0,"gpu":"ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)","idle":true,"owner":false,"samples":0,"screen":"overlay-0","size":"1920 × 1080"},"stage":"layer-test"}
+{"at":1798517734375,"details":{"css":[2048,1152],"dpr":1.25,"effect":0,"fps":0,"frames":0,"gpu":"ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)","idle":true,"owner":false,"samples":0,"screen":"overlay-0","size":"1920 × 1080"},"stage":"layer-test"}
+{"at":1798517736875,"details":{"css":[2048,1152],"dpr":1.25,"effect":0,"fps":0,"frames":0,"gpu":"ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)","idle":true,"owner":false,"samples":0,"screen":"overlay-0","size":"1920 × 1080"},"stage":"layer-test"}
+{"at":1798517737230,"stage":"finished"}

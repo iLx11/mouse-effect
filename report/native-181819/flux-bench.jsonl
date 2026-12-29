@@ -1,0 +1,60 @@
+{"at":1798453100673,"css":[1536,864],"dpr":1.25,"gpu":"ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)","shortcut":false,"stage":"device","webview":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0"}
+{"at":1798453100692,"stage":"overlay_start"}
+{"at":1798453100868,"monitors":1,"stage":"overlay"}
+{"at":1798453102166,"details":{"css":[2048,1152],"dpr":1.25,"fps":0,"frames":0,"gpu":"ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)","idle":true,"samples":0,"size":"1920 × 1080"},"stage":"layer-test"}
+{"at":1798453103739,"stage":"down_received"}
+{"at":1798453103758,"stage":"up_received"}
+{"at":1798453103759,"stage":"click_received"}
+{"at":1798453103788,"details":{"at":1798453103787,"frames":47},"stage":"layer-release"}
+{"at":1798453104046,"stage":"down_received"}
+{"at":1798453104066,"stage":"up_received"}
+{"at":1798453104066,"stage":"click_received"}
+{"at":1798453104076,"details":{"at":1798453104075,"frames":83},"stage":"layer-release"}
+{"at":1798453104368,"stage":"down_received"}
+{"at":1798453104386,"stage":"up_received"}
+{"at":1798453104387,"stage":"click_received"}
+{"at":1798453104394,"details":{"at":1798453104392,"frames":121},"stage":"layer-release"}
+{"at":1798453104696,"stage":"down_received"}
+{"at":1798453104714,"stage":"up_received"}
+{"at":1798453104714,"stage":"click_received"}
+{"at":1798453104718,"details":{"at":1798453104716,"frames":160},"stage":"layer-release"}
+{"at":1798453104854,"details":{"css":[2048,1152],"dpr":1.25,"fps":120,"frames":176,"gpu":"ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)","idle":false,"samples":431,"size":"1920 × 1080"},"stage":"layer-test"}
+{"at":1798453105008,"stage":"down_received"}
+{"at":1798453105028,"stage":"up_received"}
+{"at":1798453105028,"stage":"click_received"}
+{"at":1798453105038,"details":{"at":1798453105033,"frames":198},"stage":"layer-release"}
+{"at":1798453105326,"stage":"down_received"}
+{"at":1798453105345,"stage":"up_received"}
+{"at":1798453105345,"stage":"click_received"}
+{"at":1798453105352,"details":{"at":1798453105350,"frames":236},"stage":"layer-release"}
+{"at":1798453105650,"stage":"down_received"}
+{"at":1798453105666,"stage":"up_received"}
+{"at":1798453105667,"stage":"click_received"}
+{"at":1798453105676,"details":{"at":1798453105675,"frames":275},"stage":"layer-release"}
+{"at":1798453105970,"stage":"down_received"}
+{"at":1798453105988,"stage":"up_received"}
+{"at":1798453105988,"stage":"click_received"}
+{"at":1798453105994,"details":{"at":1798453105991,"frames":313},"stage":"layer-release"}
+{"at":1798453106287,"stage":"down_received"}
+{"at":1798453106306,"stage":"up_received"}
+{"at":1798453106307,"stage":"click_received"}
+{"at":1798453106317,"details":{"at":1798453106316,"frames":352},"stage":"layer-release"}
+{"at":1798453106603,"stage":"down_received"}
+{"at":1798453106622,"stage":"up_received"}
+{"at":1798453106622,"stage":"click_received"}
+{"at":1798453106626,"details":{"at":1798453106624,"frames":389},"stage":"layer-release"}
+{"at":1798453106931,"stage":"down_received"}
+{"at":1798453106950,"stage":"up_received"}
+{"at":1798453106950,"stage":"click_received"}
+{"at":1798453106959,"details":{"at":1798453106958,"frames":429},"stage":"layer-release"}
+{"at":1798453107247,"stage":"down_received"}
+{"at":1798453107266,"stage":"up_received"}
+{"at":1798453107267,"stage":"click_received"}
+{"at":1798453107276,"details":{"at":1798453107275,"frames":467},"stage":"layer-release"}
+{"at":1798453107571,"stage":"down_received"}
+{"at":1798453107589,"stage":"up_received"}
+{"at":1798453107590,"stage":"click_received"}
+{"at":1798453107593,"details":{"at":1798453107591,"frames":505},"stage":"layer-release"}
+{"at":1798453108054,"details":{"css":[2048,1152],"dpr":1.25,"fps":120,"frames":550,"gpu":"ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)","idle":false,"samples":1404,"size":"1920 × 1080"},"stage":"layer-test"}
+{"at":1798453110566,"details":{"css":[2048,1152],"dpr":1.25,"fps":0,"frames":604,"gpu":"ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)","idle":true,"samples":0,"size":"1920 × 1080"},"stage":"layer-test"}
+{"at":1798453110907,"stage":"finished"}

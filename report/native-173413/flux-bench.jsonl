@@ -1,0 +1,22 @@
+{"at":1798450454158,"css":[1536,864],"dpr":1.25,"gpu":"ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)","shortcut":true,"stage":"device","webview":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0"}
+{"at":1798450455315,"effect":"flame","stage":"begin"}
+{"at":1798450463323,"calls":7,"effect":"flame","fps":120.01650226906202,"low":117.37089201877896,"meanMs":8.332187499999998,"memory":{"geometries":3,"textures":6},"n":960,"q":2,"rendered":962,"size":[1920,1080],"stage":"result","worst":8.600000000000364}
+{"at":1798450464479,"effect":"lightning","stage":"begin"}
+{"at":1798450472480,"calls":5,"effect":"lightning","fps":120.016018822116,"low":117.23329425556958,"meanMs":8.332221063607923,"memory":{"geometries":4,"textures":6},"n":959,"q":2,"rendered":961,"size":[1920,1080],"stage":"result","worst":8.600000000000364}
+{"at":1798450473637,"effect":"wave","stage":"begin"}
+{"at":1798450481647,"calls":7,"effect":"wave","fps":120.01650226906204,"low":116.95906432749037,"meanMs":8.332187499999998,"memory":{"geometries":5,"textures":6},"n":960,"q":2,"rendered":962,"size":[1920,1080],"stage":"result","worst":8.899999999997817}
+{"at":1798450482802,"effect":"ripple","stage":"begin"}
+{"at":1798450490802,"calls":6,"effect":"ripple","fps":120.016018822116,"low":116.95906432748538,"meanMs":8.332221063607923,"memory":{"geometries":6,"textures":6},"n":959,"q":2,"rendered":961,"size":[1920,1080],"stage":"result","worst":8.60000000000582}
+{"at":1798450491958,"effect":"wind","stage":"begin"}
+{"at":1798450499960,"calls":7,"effect":"wind","fps":120.01650226906196,"low":117.50881316098908,"meanMs":8.332187500000002,"memory":{"geometries":7,"textures":6},"n":960,"q":2,"rendered":961,"size":[1920,1080],"stage":"result","worst":8.599999999998545}
+{"at":1798450501116,"effect":"blade","stage":"begin"}
+{"at":1798450509117,"calls":5,"effect":"blade","fps":120.016018822116,"low":117.096018735361,"meanMs":8.332221063607923,"memory":{"geometries":8,"textures":6},"n":959,"q":2,"rendered":961,"size":[1920,1080],"stage":"result","worst":8.60000000000582}
+{"at":1798450509121,"stage":"switch"}
+{"at":1798450512909,"idle":true,"memory":{"geometries":8,"textures":6},"stage":"idle","switches":120}
+{"at":1798450520932,"stage":"overlay_start"}
+{"at":1798450521072,"monitors":1,"stage":"overlay"}
+{"at":1798450522347,"details":{"css":[2048,1152],"dpr":1.25,"frames":0,"gpu":"ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)","idle":true,"samples":0},"stage":"layer-test"}
+{"at":1798450524911,"stage":"click_received"}
+{"at":1798450525043,"details":{"css":[2048,1152],"dpr":1.25,"frames":104,"gpu":"ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)","idle":false,"samples":232},"stage":"layer-test"}
+{"at":1798450528253,"details":{"css":[2048,1152],"dpr":1.25,"frames":254,"gpu":"ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)","idle":true,"samples":0},"stage":"layer-test"}
+{"at":1798450531112,"stage":"finished"}

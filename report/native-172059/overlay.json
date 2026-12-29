@@ -1,0 +1,21 @@
+{
+  "layers": [
+    {
+      "rect": [
+        0,
+        0,
+        2048,
+        1152
+      ],
+      "topmost": true,
+      "transparent": true,
+      "layered": true,
+      "hitPassed": [
+        true,
+        true,
+        true
+      ]
+    }
+  ],
+  "sentTestClick": false
+}

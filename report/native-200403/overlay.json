@@ -1,0 +1,46 @@
+{
+  "layers": [
+    {
+      "title": "Flux Layer 1",
+      "rect": [
+        0,
+        0,
+        2560,
+        1440
+      ],
+      "topmost": true,
+      "noActivate": true,
+      "disabled": true,
+      "transparent": true,
+      "layered": true,
+      "hitPassed": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "title": "Flux Layer 0",
+      "rect": [
+        -2560,
+        0,
+        0,
+        1600
+      ],
+      "topmost": true,
+      "noActivate": true,
+      "disabled": true,
+      "transparent": true,
+      "layered": true,
+      "hitPassed": [
+        true,
+        true,
+        true
+      ]
+    }
+  ],
+  "sentTestClick": false,
+  "clicks": [],
+  "missesOrAborted": 0,
+  "interruption": ""
+}

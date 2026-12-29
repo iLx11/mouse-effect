@@ -1,0 +1,18 @@
+{"at":1798449660723,"css":[1536,864],"dpr":1.25,"gpu":"ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)","shortcut":true,"stage":"device","webview":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0"}
+{"at":1798449661881,"effect":"flame","stage":"begin"}
+{"at":1798449669884,"calls":7,"effect":"flame","fps":120.01800270040506,"low":117.096018735366,"meanMs":8.332083333333333,"memory":{"geometries":3,"textures":6},"n":960,"q":2,"size":[1920,1080],"stage":"result","worst":8.599999999999454}
+{"at":1798449671038,"effect":"lightning","stage":"begin"}
+{"at":1798449679041,"calls":5,"effect":"lightning","fps":120.0135015189209,"low":116.68611435238611,"meanMs":8.332395833333331,"memory":{"geometries":4,"textures":6},"n":960,"q":2,"size":[1920,1080],"stage":"result","worst":8.700000000000728}
+{"at":1798449680200,"effect":"wave","stage":"begin"}
+{"at":1798449688208,"calls":7,"effect":"wave","fps":120.01650226906196,"low":117.37089201877832,"meanMs":8.332187500000002,"memory":{"geometries":5,"textures":9},"n":960,"q":2,"size":[1920,1080],"stage":"result","worst":8.600000000002183}
+{"at":1798449689364,"effect":"ripple","stage":"begin"}
+{"at":1798449697372,"calls":6,"effect":"ripple","fps":120.0150018752344,"low":116.82242990652917,"meanMs":8.332291666666666,"memory":{"geometries":6,"textures":12},"n":960,"q":2,"size":[1920,1080],"stage":"result","worst":8.60000000000582}
+{"at":1798449698528,"effect":"wind","stage":"begin"}
+{"at":1798449706529,"calls":7,"effect":"wind","fps":120.016018822116,"low":116.82242990653413,"meanMs":8.332221063607923,"memory":{"geometries":7,"textures":15},"n":959,"q":2,"size":[1920,1080],"stage":"result","worst":8.60000000000582}
+{"at":1798449707685,"effect":"blade","stage":"begin"}
+{"at":1798449715686,"calls":5,"effect":"blade","fps":120.01752080595708,"low":117.6470588235294,"meanMs":8.332116788321168,"memory":{"geometries":8,"textures":15},"n":959,"q":2,"size":[1920,1080],"stage":"result","worst":8.5}
+{"at":1798449715689,"stage":"switch"}
+{"at":1798449719484,"idle":true,"memory":{"geometries":8,"textures":15},"stage":"idle","switches":120}
+{"at":1798449727502,"stage":"overlay_start"}
+{"at":1798449727651,"monitors":1,"stage":"overlay"}
+{"at":1798449737726,"stage":"finished"}

@@ -1,0 +1,14 @@
+{
+  "trayLaunchHidden": true,
+  "secondLaunchRestored": true,
+  "closeRetainedProcess": true,
+  "trayLeftRestored": true,
+  "trayMenu": [
+    "打开控制面板",
+    "暂停 / 恢复    Ctrl + Alt + F8",
+    "开机启动",
+    "",
+    "退出 Flux Trails"
+  ],
+  "quitCommandExited": true
+}
