@@ -2,7 +2,9 @@
 
 Flux Trails 为 Windows 桌面提供 **13 种实时鼠标特效**。快速挥动鼠标拉出一道水刀，沿曲线慢慢划过，让蓝色花朵从轨迹上依次长出来。停下后，水滴会下落，花瓣会散开，等画面恢复平静，渲染也随之停止。
 
-[免安装版 EXE](release/1.3.2/Flux-Trails.exe) · [安装包 MSI](release/1.3.2/Flux-Trails-x64.msi) · [工作台截图](report/v1.3/studio-1280.png) · [旧版演示视频](report/v1.3/Flux-Trails.mp4) · [1.3.2 花开专项测试](report/v1.3.2/TEST-REPORT.md)
+首次发布版本后，下面的 GitHub 下载入口会指向最新安装包和免安装版；发布步骤见文末的 GitHub Actions 说明。
+
+[下载免安装版 EXE](https://github.com/iLx11/mouse-effect/releases/latest/download/Flux-Trails.exe) · [下载安装包 MSI](https://github.com/iLx11/mouse-effect/releases/latest/download/Flux-Trails-x64.msi) · [工作台截图](report/v1.3/studio-1280.png) · [旧版演示视频](report/v1.3/Flux-Trails.mp4) · [1.3.2 花开专项测试](report/v1.3.2/TEST-REPORT.md)
 
 **1.3.2 立体花开**：花托从轨迹上抽出，三层曲面花瓣由外向内舒展，花心和花瓣随视角相互遮挡。[开花动图](report/v1.3.2/blossom.webp) · [新旧同帧对照](report/v1.3.2/comparison.png)
 
@@ -102,11 +104,17 @@ Flux Trails 为 Windows 桌面提供 **13 种实时鼠标特效**。快速挥动
 
 [返回特效图鉴](#特效图鉴)
 
+## 请作者喝杯茶
+
+如果 Flux Trails 对你有帮助，欢迎扫码赞赏，请我喝一杯茶。感谢支持！
+
+![作者的赞赏码，微信扫码即可赞赏](docs/appreciation.png)
+
 ## 直接使用
 
 预览窗口和透明覆盖层使用同一套 Three.js / WebGL 2 实时渲染器。运行不需要 Node、Rust、Blender 或网络，不采集桌面图像，不上传鼠标数据。
 
-1. 运行 `release/1.3.2/Flux-Trails.exe` 即可。也可以使用 `release/1.3.2/Flux-Trails-x64.msi` 安装到当前账户，在开始菜单启动。两者选一个即可，不要同时运行两个实例，避免争用快捷键。
+1. 从 README 顶部的 GitHub Releases 下载 `Flux-Trails.exe` 直接运行，或下载 `Flux-Trails-x64.msi` 安装到当前账户后从开始菜单启动。两者选一个即可，不要同时运行两个实例，避免争用快捷键。
 2. 需要 Windows 10/11 x64、WebView2 Runtime 和支持 WebGL 2 及浮点颜色附件的显卡驱动。MSI 不内置 WebView2。如果启动失败，先检查运行时和硬件加速。交付物未做代码签名。
 3. 首次打开会播放约 6 秒的轨迹演示。移入画布移动鼠标即可接管。下方选择火焰、雷电、水波、水纹、风道、刀影、冰棘、星仪、幻蝶、水刀、花开、烟花或赤雷。可切换点阵、纯黑和等高线背景；想看折射时试试等高线。
 4. 右侧调整强度、宽度、长度、消散时间、速度灵敏度、粒子、辉光、扭曲和颜色。四档画质可作为自动调节的上限，取消自动调节即可固定。低画质会关闭独立辉光模糊，不关闭主体着色。
@@ -148,17 +156,28 @@ npm ci
 npm run check
 npm run tauri -- dev
 # 先退出开发实例，再构建免安装版：
-npm run tauri -- build --no-bundle
+npm run tauri -- build --no-bundle --ci -- --locked
 # 输出 src-tauri/target/release/flux-trails.exe
 ```
 
-若需复现本次 MSI，用已安装的 WiX 3.14 编译 `tools/installer.wxs`：
+### GitHub Actions 打包与发布
+
+`.github/workflows/windows.yml` 在 Windows Server 2022 上运行检查，构建免安装版 EXE 与当前用户安装的 MSI，不打包源码或额外文件。工作流过滤普通构建警告，检查或编译错误仍会明确失败。
+
+- **手动取包**：在 GitHub 项目打开 **Actions → Windows x64 → Run workflow**。运行完成后，可分别下载 `Flux-Trails.exe` 和 `Flux-Trails-x64.msi` 两个独立文件。
+- **正式发布**：先将 `src-tauri/tauri.conf.json` 的版本号更新为目标版本，再推送完全匹配的标签，例如版本为 `1.3.2` 时运行 `git tag v1.3.2` 与 `git push origin v1.3.2`。Actions 会检查标签和软件版本一致，并自动创建 GitHub Release，只附带上述两个文件。
+
+### 本地生成 MSI
+
+Windows 本地安装 WiX 3.14 后，执行：
 
 ```powershell
-./tools/build-msi.ps1 -Wix 'C:\path\to\WiX314'
+./tools/build-msi.ps1
 ```
 
-脚本默认查找当前用户的 Tauri WiX 3.14 工具目录。构建前关闭正在运行的交付版，避免锁定文件。该脚本只构建和复制文件，不安装。安装位置为当前用户的 `%LOCALAPPDATA%\Flux Trails`，不向其他账户部署。Tauri 内置打包器在本环境下载组件时超时，本次以本地 WiX 工具生成安装包；二者不要混用于已经安装的同一版本。
+脚本会依次查找当前用户的 Tauri WiX 工具目录、`WIX` 环境变量、Windows 标准 WiX 安装目录和系统 `PATH`；也可以用 `-Wix 'C:\path\to\WiX314'` 明确指定工具目录。输出统一写入已忽略的 `.temp/windows-x64`，不会在项目中留下发布文件。构建前关闭正在运行的交付版，避免锁定文件。MSI 安装到当前用户的 `%LOCALAPPDATA%\Flux Trails`，不向其他账户部署。
+
+
 
 ## 工程结构
 

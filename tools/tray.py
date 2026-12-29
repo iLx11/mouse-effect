@@ -1,13 +1,12 @@
 """Test only this release process with an isolated WebView profile. No physical mouse input.
 The message number is the tray-icon 0.27 Windows callback from Cargo.lock.
 """
-import ctypes, json, os, subprocess, tempfile, time
+import ctypes, os, subprocess, tempfile, time
 from pathlib import Path
 import win32con as con, win32gui as gui, win32process as proc
 
 root=Path(__file__).resolve().parents[1]
-version=json.loads((root/'src-tauri/tauri.conf.json').read_text('utf8'))['version']
-exe=root/'release'/version/'Flux-Trails.exe'
+exe=root/'.temp'/'windows-x64'/'Flux-Trails.exe'
 results={}
 with tempfile.TemporaryDirectory(prefix='flux-tray-',ignore_cleanup_errors=True) as profile:
     env=dict(os.environ,WEBVIEW2_USER_DATA_FOLDER=profile)

@@ -1,0 +1,66 @@
+name: Windows x64
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*.*.*']
+
+permissions:
+  contents: write
+
+jobs:
+  package:
+    runs-on: windows-2022
+    timeout-minutes: 45
+    env:
+      NPM_CONFIG_LOGLEVEL: error
+      RUSTFLAGS: -A warnings
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Check release version
+        if: github.event_name == 'push'
+        run: |
+          $version = (Get-Content -Raw src-tauri/tauri.conf.json | ConvertFrom-Json).version
+          if ($env:GITHUB_REF_NAME -cne "v$version") {
+            throw "Expected tag v$version, got $env:GITHUB_REF_NAME"
+          }
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: npm
+      - run: rustup default stable-x86_64-pc-windows-msvc
+      - run: npm ci --no-fund --no-audit
+      - run: npm run check
+      - run: npm run tauri -- build --no-bundle --ci -- --locked
+      - name: Package portable EXE and per-user MSI
+        run: ./tools/build-msi.ps1
+
+      - name: Downloadable portable app
+        if: github.event_name == 'workflow_dispatch'
+        uses: actions/upload-artifact@v7
+        with:
+          path: .temp/windows-x64/Flux-Trails.exe
+          archive: false
+          if-no-files-found: error
+      - name: Downloadable installer
+        if: github.event_name == 'workflow_dispatch'
+        uses: actions/upload-artifact@v7
+        with:
+          path: .temp/windows-x64/Flux-Trails-x64.msi
+          archive: false
+          if-no-files-found: error
+
+      - name: Publish tag to GitHub Releases
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        working-directory: .temp/windows-x64
+        run: |
+          gh release create "$env:GITHUB_REF_NAME" Flux-Trails.exe Flux-Trails-x64.msi `
+            --repo "$env:GITHUB_REPOSITORY" --verify-tag `
+            --title "Flux Trails $env:GITHUB_REF_NAME" `
+            --notes 'Windows x64 · 免安装版：Flux-Trails.exe · 安装包：Flux-Trails-x64.msi。任选其一，升级前请从托盘退出旧版。'

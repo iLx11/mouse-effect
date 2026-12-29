@@ -10,7 +10,7 @@
       <Directory Id="LocalAppDataFolder">
         <Directory Id="INSTALLFOLDER" Name="Flux Trails">
           <Component Id="Studio" Guid="413DC279-3560-46AB-8DAC-10AB7F23E71E" Win64="yes">
-            <File Id="Program" Name="Flux-Trails.exe" Source="release\$(var.AppVersion)\Flux-Trails.exe" />
+            <File Id="Program" Name="Flux-Trails.exe" Source="$(var.OutputDir)\Flux-Trails.exe" />
             <File Id="Notices" Name="NOTICES.txt" Source="NOTICES.txt" />
             <Shortcut Id="FluxStart" Directory="ProgramMenuFolder" Name="Flux Trails" Target="[#Program]" WorkingDirectory="INSTALLFOLDER" Icon="Flux.ico" Advertise="no" />
             <RemoveFolder Id="RemoveStudio" Directory="INSTALLFOLDER" On="uninstall" />

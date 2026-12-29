@@ -5,7 +5,7 @@ import win32gui as gui,win32process as proc,win32pdh as pdh,win32api as api,win3
 ctypes.windll.user32.SetThreadDpiAwarenessContext(ctypes.c_void_p(-4))
 root=Path(__file__).resolve().parents[1]
 folder=root/'report'/time.strftime('native-%H%M%S');folder.mkdir(parents=True)
-exe = root / ('release/Flux-Trails.exe' if '--baseline' in sys.argv else 'src-tauri/target/release/flux-trails.exe')
+exe = root / ('.temp/baseline/Flux-Trails.exe' if '--baseline' in sys.argv else 'src-tauri/target/release/flux-trails.exe')
 route_test = '--routes' in sys.argv
 if route_test:
  if '--quick' not in sys.argv or '--click-test' in sys.argv or '--external' in sys.argv:

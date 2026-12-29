@@ -1,4 +1,0 @@
-8b7b72310c824fc72264910eba43f0d5f3f93141b23daee26cd152442241d9fa  Flux-Trails-1.1.0-Windows-x64.zip
-ca219abf2572e5ab7eeafe352788a231a1617402fd2478fd7ae68e78b01a11c5  Flux-Trails-source.zip
-78f79f382269d3c830e8fcf18f2b0d12cfeea23dfb66e335709d4c3800ddc0e7  Flux-Trails-x64.msi
-1317936b2cbd65b93d4ce68bcf62af645b45f5f9e0577092b86e96bf2ac838d0  Flux-Trails.exe
